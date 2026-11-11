@@ -10,7 +10,7 @@ const envUrl =
     ? process.env.PUBLIC_SITE_URL ?? process.env.URL
     : undefined);
 
-export const siteUrl = (envUrl ?? "https://habit-builder.netlify.app").replace(
+export const siteUrl = (envUrl ?? "https://foliotap-habitbuilder.netlify.app").replace(
   /\/+$/,
   "",
 );

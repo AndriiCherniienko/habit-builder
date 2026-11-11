@@ -4,10 +4,10 @@
 
 Адреси:
 
-- сайт — `https://habit-builder.netlify.app/`
-- політика — `https://habit-builder.netlify.app/privacy/`
-- підтримка — `https://habit-builder.netlify.app/support/`
-- видалення акаунта — `https://habit-builder.netlify.app/delete-account/`
+- сайт — `https://foliotap-habitbuilder.netlify.app/`
+- політика — `https://foliotap-habitbuilder.netlify.app/privacy/`
+- підтримка — `https://foliotap-habitbuilder.netlify.app/support/`
+- видалення акаунта — `https://foliotap-habitbuilder.netlify.app/delete-account/`
 - пошта — `foliotaplabs@gmail.com`
 - видавець у політиці — FolioTap Labs
 
