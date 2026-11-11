@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+---
+
+<Base
+  title="Support · HabitBuilder"
+  description="Where to write if HabitBuilder sign-in, reminders, backup, or account deletion fails."
+>
+  <div class="wrap page stack">
+    <header class="page-head">
+      <p class="eyebrow">Help</p>
+      <h1>Support</h1>
+      <p class="lede">
+        Email <Contact empty="The address will be added before release." /> if something does not work. Include your phone model, Android version, app version, and what happened. We aim to reply within 7 days.
+      </p>
+    </header>
+
+    <h2>Do I need an account?</h2>
+    <p>No. Habits, tasks, notes, reminders, and the calendar work without signing in. A Google account only adds the cloud copy, so you can restore data on another phone.</p>
+
+    <h2>Sign-in</h2>
+    <p>Open <strong>Me</strong>, tap the card with your name, and sign in with Google. The browser does not open for this; a Google sheet appears inside the app. Closing the sheet leaves you signed out, with no error. If the sheet is empty, update Android System WebView or Google Play services, then try again.</p>
+
+    <h2>Reminders</h2>
+    <p>Allow notifications when the app asks. If you denied them, open Android Settings → Apps → HabitBuilder → Notifications and turn them on. Exact reminders may need Android Settings → Apps → HabitBuilder → Alarms &amp; reminders. After a phone restart, reminders are restored automatically.</p>
+
+    <h2>Backup and restore</h2>
+    <p>Without an account, open <strong>Me → Your data</strong> and save a backup file. Keep it somewhere you can reach. With an account, a copy is stored in the database automatically after sign-in. If the phone and the cloud both have data, the app asks which copy to keep.</p>
+
+    <h2>Delete account</h2>
+    <p>Open <strong>Me</strong>, tap the card with your name, then <strong>Delete account</strong>. The account and cloud copy are removed immediately; your Google account stays. Full details: <a href="/delete-account/">Delete account</a>. If you cannot sign in, email us from the linked Google address.</p>
+
+    <h2>Widget</h2>
+    <p>The home-screen widget is off by default. Turn it on in <strong>Me</strong>, then add the HabitBuilder widget from your launcher's widget list. Some launchers update widgets with a delay.</p>
+
+    <h2>Language and theme</h2>
+    <p>Both are chosen on first launch and can be changed later in <strong>Me</strong>. Habit names you typed yourself are not translated. HabitBuilder supports Ukrainian, English, Polish, Spanish, French, German, and Portuguese.</p>
+
+    <h2>Payments</h2>
+    <p>HabitBuilder does not currently sell subscriptions through Google Play. If paid features become available, the purchase, restore, and refund flow will be handled by Google Play. We never ask for card details by email.</p>
+
+    <h2>Privacy</h2>
+    <p>What is stored on the phone and in the cloud is described in the <a href="/privacy/">privacy policy</a>.</p>
+  </div>
+</Base>

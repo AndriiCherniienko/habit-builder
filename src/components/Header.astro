@@ -1,0 +1,21 @@
+---
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? "page" : undefined);
+---
+
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img class="logo" src="/favicon-64.png" width="32" height="32" alt="" />
+      HabitBuilder
+    </a>
+    <nav class="nav" aria-label="Pages">
+      <a href="/#app">Features</a>
+      <a href="/#day">Inside</a>
+      <a href="/support/" aria-current={current("/support/")}>Support</a>
+      <a href="/privacy/" aria-current={current("/privacy/")}>Privacy</a>
+      <a href="/delete-account/" aria-current={current("/delete-account/")}>Delete account</a>
+    </nav>
+  </div>
+</header>

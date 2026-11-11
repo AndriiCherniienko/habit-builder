@@ -1,0 +1,228 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteUrl } from "../config";
+
+const description =
+  "Habit tracker for your phone: streaks, focus, notes, reminders, and optional cloud autosave after sign-in. Data stays on the device.";
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "HabitBuilder",
+  applicationCategory: "HealthApplication",
+  operatingSystem: "Android",
+  url: siteUrl,
+  description,
+  inLanguage: ["uk", "en", "pl", "es", "fr", "de", "pt"],
+  softwareVersion: "1.0.0",
+  isAccessibleForFree: true,
+  author: { "@type": "Organization", name: "FolioTap Labs" },
+  publisher: { "@type": "Organization", name: "FolioTap Labs" },
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  featureList: [
+    "Habit streaks",
+    "Reminders",
+    "Focus timer",
+    "Calendar",
+    "Journal notes",
+    "Optional cloud autosave",
+  ],
+  screenshot: [
+    `${siteUrl}/screenshots/android-phone/01-today.png`,
+    `${siteUrl}/screenshots/android-phone/02-habit.png`,
+    `${siteUrl}/screenshots/android-phone/03-new-habit.png`,
+    `${siteUrl}/screenshots/android-phone/04-focus.png`,
+    `${siteUrl}/screenshots/android-phone/05-calendar.png`,
+    `${siteUrl}/screenshots/android-phone/06-stats.png`,
+    `${siteUrl}/screenshots/android-phone/07-notes.png`,
+    `${siteUrl}/screenshots/android-phone/08-me.png`,
+  ],
+};
+
+const features = [
+  {
+    n: "01",
+    title: "Habits",
+    text: "Check a day, count repeats, time a session, or walk through a checklist.",
+  },
+  {
+    n: "02",
+    title: "Streak",
+    text: "Days add up. A missed day can be frozen instead of starting over.",
+  },
+  {
+    n: "03",
+    title: "Calendar",
+    text: "A month on one screen, plus short reports for the week, month, and year.",
+  },
+  {
+    n: "04",
+    title: "Focus",
+    text: "A separate room for when one task needs quiet.",
+  },
+  {
+    n: "05",
+    title: "Notes",
+    text: "A short journal entry for the day, with tags, kept next to your habits.",
+  },
+  {
+    n: "06",
+    title: "Nearby",
+    text: "A home-screen widget and a reminder you can snooze for 10 minutes.",
+  },
+];
+
+const showcases = [
+  {
+    shot: "01-today.png",
+    alt: "Today screen: day progress, five habits, one task",
+    kicker: "Today",
+    title: "A habit and a task on one screen.",
+    text: "One-off tasks can be edited. They do not count toward the habit score.",
+    points: [
+      "Check, count, time, or a checklist.",
+      "Start on a later day. The period can be 21 or 30 days, or open-ended.",
+      "A streak, and a freeze when you miss a day.",
+    ],
+  },
+  {
+    shot: "04-focus.png",
+    alt: "Focus timer: 25-minute Pomodoro session",
+    kicker: "Focus",
+    title: "A room for one task.",
+    text: "Focus sits apart from the list. Next to it: a reminder at a set time, and a widget that stays on the home screen.",
+    points: [
+      "A focus room.",
+      "A reminder you can snooze for 10 minutes.",
+      "A home-screen widget.",
+    ],
+  },
+  {
+    shot: "05-calendar.png",
+    alt: "Calendar screen: October in one grid, with a day report",
+    kicker: "Calendar",
+    title: "The month, a report, and a note.",
+    text: "The calendar shows how the streak is holding. You can leave a short journal note on a day.",
+    points: [
+      "Reports for the week, month, and year.",
+      "A journal note for the day.",
+      "Seven languages. A new phone uses the system language.",
+    ],
+  },
+];
+---
+
+<Base
+  title="HabitBuilder — habit tracker"
+  description={description}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">Habit tracker</p>
+      <h1>
+        <span>Mark the day.</span>
+        <span class="h1-quiet">The data stays on your phone.</span>
+      </h1>
+      <p class="lede">
+        A habit tracker with streaks, focus, notes, and reminders. Habits live on the phone. After Google sign-in, each change saves itself to one cloud copy.
+      </p>
+      <ol class="week" aria-hidden="true">
+        <li class="done">Mon</li>
+        <li class="done">Tue</li>
+        <li class="done">Wed</li>
+        <li class="today">Thu</li>
+        <li>Fri</li>
+        <li>Sat</li>
+        <li>Sun</li>
+      </ol>
+      <ul class="hero-facts">
+        <li><strong>On the phone</strong><span>no account required</span></li>
+        <li><strong>Seven languages</strong><span>English if yours is not one of them</span></li>
+        <li><strong>Autosave</strong><span>after you sign in with Google</span></li>
+        <li><strong>No ads</strong><span>and no data sale</span></li>
+      </ul>
+    </div>
+    <figure class="hero-shot">
+      <img
+        src="/screenshots/android-phone/02-habit.png"
+        width="1080"
+        height="1855"
+        alt="Habit detail in HabitBuilder: Read 'Dune', 20 of 30 minutes done"
+        loading="eager"
+      />
+    </figure>
+  </section>
+
+  <section class="wrap" id="app">
+    <header class="section-head">
+      <p class="eyebrow">Features</p>
+      <h2>Six pieces of a day.</h2>
+    </header>
+    <div class="feature-grid">
+      {
+        features.map((feature) => (
+          <article class="feature-card">
+            <p class="feature-n">{feature.n}</p>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="lang-line">Ukrainian · English · Polish · Spanish · French · German · Portuguese</p>
+  </section>
+
+  <section class="wrap shows" id="day">
+    <header class="section-head">
+      <p class="eyebrow">Inside</p>
+      <h2>Three screens that hold the day.</h2>
+    </header>
+    {
+      showcases.map((item, index) => (
+        <article class:list={["show", { flip: index % 2 === 1 }]}>
+          <div class="show-copy">
+            <p class="eyebrow">{item.kicker}</p>
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+            <ul class="ticks">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+          <figure class="show-shot">
+            <img
+              src={`/screenshots/android-phone/${item.shot}`}
+              width="1080"
+              height="1855"
+              alt={item.alt}
+              loading="lazy"
+            />
+          </figure>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="band">
+    <div class="wrap band-grid">
+      <h2>
+        <span>One cloud copy.</span>
+        <span class="band-quiet">After you sign in.</span>
+      </h2>
+      <div>
+        <p>
+          Sign-in is optional. After you sign in with Google, each change saves itself to one copy that only you can read. The data is not sold and does not go to ads. Delete the HabitBuilder account from the name card on Me: the account and the copy go away, and your Google account stays.
+        </p>
+        <div class="band-links">
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/delete-account/">Delete account</a>
+          <a href="/support/">Support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

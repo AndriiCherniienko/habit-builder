@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import Developer from "../components/Developer.astro";
+import { androidPackage, appName, updatedEn } from "../config";
+---
+
+<Base
+  title="Delete your HabitBuilder account"
+  description="How to delete a HabitBuilder account, its cloud copy, and the data on your phone. Your Google account stays."
+>
+  <div class="wrap page stack">
+    <header class="page-head">
+      <p class="eyebrow">Account</p>
+      <h1>Delete your HabitBuilder account</h1>
+      <p class="lede">
+        This page applies to the {appName} app for Android (package <code>{androidPackage}</code>) and to the website. Publisher: <Developer empty="The name will be added before release." />. Last updated {updatedEn}.
+      </p>
+    </header>
+
+    <p>Deleting the HabitBuilder account removes the account, the cloud copy, and the app data on the phone. Your Google account is not deleted. You can delete the account in the app or ask us by email.</p>
+
+    <h2 id="in-app">Delete in the app</h2>
+    <ol class="steps">
+      <li><span>01</span><p>Open HabitBuilder and sign in with the Google account you used for the cloud copy.</p></li>
+      <li><span>02</span><p>Open <strong>Me</strong> and tap the card with your name.</p></li>
+      <li><span>03</span><p>Tap <strong>Delete account</strong> and confirm.</p></li>
+    </ol>
+    <div class="note">
+      <p>Deletion happens immediately. The button is hidden until you are signed in, because the app must know which account to remove.</p>
+    </div>
+
+    <h2 id="email">Request deletion by email</h2>
+    <p>If you cannot sign in or cannot open the app, email <Contact empty="The address will be added before release." /> with the subject <strong>“Delete my HabitBuilder account”</strong>. Send it from the Google address linked to the account. We may ask one verification question to make sure the account belongs to you. We process verified requests within 7 days.</p>
+
+    <h2 id="deleted">What is deleted</h2>
+    <ul>
+      <li>the HabitBuilder account record: email address, name, profile picture if provided, and the Google account identifier;</li>
+      <li>the cloud copy: habits, tasks, journal notes, mood entries, focus counters, finance entries, the in-app name, and related settings;</li>
+      <li>on the phone: habits, tasks, notes, mood entries, focus history, finance entries, and the in-app name;</li>
+      <li>scheduled reminders for those habits are cancelled, and widget data is cleared.</li>
+    </ul>
+
+    <h2 id="kept">What is kept</h2>
+    <ul>
+      <li>Your Google account. HabitBuilder cannot delete it.</li>
+      <li>Your app language, theme, clock format, and the local premium flag may stay on that phone. They contain no habit or account content.</li>
+      <li>If paid features are purchased through Google Play or the App Store in a future version, the store keeps its own purchase and tax records. HabitBuilder does not control those records.</li>
+      <li>Standard server logs held by hosting providers for security may remain for their normal short retention period, without your habit content.</li>
+    </ul>
+
+    <h2 id="partial">Delete only some data</h2>
+    <p>You can delete individual habits, tasks, and notes inside the app without deleting the account. To remove only the cloud copy, use <strong>Delete account</strong>; signing out alone stops syncing but leaves the cloud copy in place.</p>
+
+    <h2 id="more">More information</h2>
+    <p>How data is collected and used is described in the <a href="/privacy/">privacy policy</a>. For anything else, see <a href="/support/">Support</a>.</p>
+  </div>
+</Base>

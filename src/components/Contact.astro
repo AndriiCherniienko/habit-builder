@@ -1,0 +1,17 @@
+---
+import { contact } from "../config";
+
+interface Props {
+  empty: string;
+}
+
+const { empty } = Astro.props;
+---
+
+{
+  contact ? (
+    <a href={`mailto:${contact}`}>{contact}</a>
+  ) : (
+    <span class="pending">{empty}</span>
+  )
+}

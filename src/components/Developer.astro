@@ -1,0 +1,11 @@
+---
+import { developer } from "../config";
+
+interface Props {
+  empty: string;
+}
+
+const { empty } = Astro.props;
+---
+
+{developer || <span class="pending">{empty}</span>}

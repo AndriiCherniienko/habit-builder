@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  max: number;
+  text: string;
+}
+
+const { id, label, max, text } = Astro.props;
+const length = Array.from(text).length;
+const over = length > max;
+const textId = `${id}-text`;
+---
+
+<section class:list={["block", { over }]} id={id}>
+  <div class="block-top">
+    <h3>{label}</h3>
+    <p class="count">{length} / {max}</p>
+    <button class="copy-btn" type="button" data-copy={textId}>Copy</button>
+  </div>
+  <p class="copy" id={textId}>{text}</p>
+</section>

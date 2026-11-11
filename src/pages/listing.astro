@@ -1,0 +1,130 @@
+---
+import Base from "../layouts/Base.astro";
+import Block from "../components/Block.astro";
+import Contact from "../components/Contact.astro";
+import Developer from "../components/Developer.astro";
+import { contact, developer } from "../config";
+import { appleBlocks, playBlocks } from "../data/listing";
+---
+
+<Base
+  title="Store listing · HabitBuilder"
+  description="HabitBuilder titles, descriptions, and keywords for Google Play and the App Store, with a character count."
+  robots="noindex,follow"
+>
+  <div class="wrap page">
+    <header class="page-head">
+      <p class="eyebrow">For the console</p>
+      <h1>Google Play and App Store listing</h1>
+      <p class="lede">Copy the text into the console. The number by each block is the current length and the store limit. A pink block is over the limit.</p>
+    </header>
+
+    {!contact || !developer ? (
+      <p class="banner">Before you submit, add the email and name in <code>src/config.ts</code>.</p>
+    ) : (
+      <p class="banner">
+        <strong>Release blocker:</strong> the current build unlocks premium locally without Google Play Billing. Play does not accept selling in-app features outside its billing system. Connect Play Billing (or remove the local unlock) before you submit. The public text below therefore does not describe paid features.
+      </p>
+    )}
+
+    <div class="desk">
+      <nav class="desk-nav" aria-label="Listing sections">
+        <a href="#shared">Shared</a>
+        <a href="#play">Google Play</a>
+        <a href="#safety">Data safety</a>
+        <a href="#apple">App Store</a>
+      </nav>
+      <div class="stack">
+        <h2 id="shared">Shared</h2>
+        <table class="meta-table">
+          <tbody>
+            <tr><th>Name</th><td>HabitBuilder: Трекер звичок / HabitBuilder: Habit Tracker</td></tr>
+            <tr><th>Android package</th><td>com.habitbuilder.app</td></tr>
+            <tr><th>iOS bundle</th><td>com.habitbuilder.app</td></tr>
+            <tr><th>Category</th><td>Health &amp; Fitness</td></tr>
+            <tr><th>Ads</th><td>No ads. No advertising SDKs.</td></tr>
+            <tr><th>In-app purchases</th><td>No in the current build. Required before paid features can be advertised.</td></tr>
+            <tr><th>App access</th><td>No login required. All core screens work offline. Google sign-in is optional and only adds the cloud copy.</td></tr>
+            <tr><th>Privacy</th><td><a href="/privacy/">/privacy/</a></td></tr>
+            <tr><th>Support</th><td><a href="/support/">/support/</a></td></tr>
+            <tr><th>Account deletion</th><td><a href="/delete-account/">/delete-account/</a></td></tr>
+            <tr><th>Contact</th><td><Contact empty="Add an address in src/config.ts." /></td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="play">Google Play</h2>
+        {playBlocks.map((block) => <Block {...block} />)}
+
+        <h2 id="safety">What to answer in Data safety</h2>
+        <p>Declare the data the released build actually sends off the phone.</p>
+        <ul>
+          <li><strong>Personal info → Email address, Name.</strong> Collected only if the user signs in with Google. Purpose: account management and app functionality. Optional; the app works without an account.</li>
+          <li><strong>App activity → User-generated content.</strong> Habits, tasks, journal notes, and finance entries if used. Stored on the phone and, after sign-in, as one cloud copy. Purpose: app functionality and backup.</li>
+          <li><strong>Financial info → Other financial info.</strong> Amounts and tags the user enters on the finance screen. Optional; stored the same way as other app data.</li>
+          <li><strong>App info and performance → Crash logs.</strong> Release builds send crash reports via Sentry (error, stack, app/OS version, device model). No habit content or email is attached.</li>
+          <li><strong>User IDs.</strong> The Google account identifier and the Supabase user ID used to attach the cloud copy to the account.</li>
+          <li>Data is encrypted in transit. Data is not sold and is not shared with advertising networks.</li>
+          <li>Users can delete the account and the cloud copy in the app, and by email. The link is the deletion page.</li>
+          <li>Processed by service providers: Google (sign-in), Supabase (database), Sentry (crash reports, if enabled).</li>
+        </ul>
+        <p>In the Play Console also complete: Ads (no ads), App access (no login required), Target audience (13+), Content rating questionnaire, and the exact-alarm declaration for <code>SCHEDULE_EXACT_ALARM</code>.</p>
+
+        <h2 id="apple">App Store</h2>
+        {appleBlocks.map((block) => <Block {...block} />)}
+        <h3>Description</h3>
+        <p>Use the same full description as Google Play, in <a href="#play-full-uk">Ukrainian</a> and <a href="#play-full-en">English</a>. The limit is also 4000.</p>
+        <h3>Support URL and Privacy Policy URL</h3>
+        <p>Support URL is <a href="/support/">/support/</a>. Privacy Policy URL is <a href="/privacy/">/privacy/</a>. The marketing URL can be the home page of this site.</p>
+        <h3>Age</h3>
+        <p>Not for children under 13. No violence, gambling, or a public feed of other people’s entries. Notes stay in the user’s account. The app does not promise treatment.</p>
+        <h3>Copyright</h3>
+        <p>2026 <Developer empty="Add a name in src/config.ts." /></p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const id = button.dataset.copy;
+      const node = id ? document.getElementById(id) : null;
+      if (!node) return;
+      const original = button.textContent;
+      const value = node.textContent ?? "";
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "0";
+        area.style.left = "0";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch {
+          copied = false;
+        }
+        area.remove();
+      }
+      if (!copied) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
+      button.textContent = copied ? "Copied" : "Selected";
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 1400);
+    });
+  });
+</script>

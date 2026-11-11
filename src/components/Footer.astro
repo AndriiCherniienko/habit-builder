@@ -1,0 +1,18 @@
+---
+import { contact, developer, updatedEn } from "../config";
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <strong>HabitBuilder</strong>
+      <span>Updated {updatedEn}{developer ? ` · © 2026 ${developer}` : ""}</span>
+      {contact && <a href={`mailto:${contact}`}>{contact}</a>}
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/delete-account/">Delete account</a>
+    </nav>
+  </div>
+</footer>
