@@ -35,7 +35,7 @@
 | --- | --- |
 | Email | `foliotaplabs@gmail.com` |
 | Phone | порожньо |
-| Website | `https://habit-builder.netlify.app/` |
+| Website | `https://foliotap-habitbuilder.netlify.app/` |
 
 ## 3. Store listing
 
@@ -141,7 +141,7 @@ HabitBuilder — трекер звичок для телефону: відміт
 
 | Поле | Відповідь |
 | --- | --- |
-| Privacy policy URL | `https://habit-builder.netlify.app/privacy/` |
+| Privacy policy URL | `https://foliotap-habitbuilder.netlify.app/privacy/` |
 
 Те саме посилання має бути в додатку, не лише на сайті.
 
@@ -220,7 +220,7 @@ Families policy не вмикається, бо дітей у аудиторії
 | Is all of the user data collected by your app encrypted in transit? | Yes. З’єднання з Google, Supabase і Sentry йдуть через TLS. |
 | Which account creation methods does your app support? | OAuth (Google). Імені користувача з паролем немає. |
 | Do you provide a way for users to request that their data is deleted? | Yes |
-| Account deletion URL | `https://habit-builder.netlify.app/delete-account/` |
+| Account deletion URL | `https://foliotap-habitbuilder.netlify.app/delete-account/` |
 | Можна видалити частину даних без видалення акаунта | Yes. Окремі звички, справи і нотатки видаляються в додатку. |
 
 Вихід із акаунта хмарну копію не видаляє. Видалення: Me → картка з іменем → Delete account, або лист на `foliotaplabs@gmail.com` із темою `Delete my HabitBuilder account`.
