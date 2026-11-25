@@ -339,8 +339,13 @@ HabitBuilder schedules habit and task reminders at the time the user chooses. SC
 | --- | --- |
 | Countries | усі, якщо немає причини закривати окрему країну |
 | Price | Free. Платять за підписку, не за файл додатка. |
-| Subscriptions | Два товари в Monetize → Products → Subscriptions. Базова ціна США: Monthly **$1.99**, Yearly **$11.99**. Це ціни, які вже стоять в інтерфейсі Преміум. Інші країни Play порахує сам. |
+| Subscriptions | Два товари в Monetize → Products → Subscriptions. Ідентифікатори в застосунку: `premium_monthly` і `premium_yearly`. Базова ціна США: Monthly **$1.99**, Yearly **$11.99**. Інші країни Play порахує сам. |
 | Advertising ID declaration | No |
+| Photo and video permissions | No. Додаток не просить фото, відео і галерею. |
+| Location permissions | No |
+| Foreground service | No. `WAKE_LOCK` тримає екран під час фокусу, це не foreground service. |
+| Content rating contact email | `foliotaplabs@gmail.com` |
+| Data encrypted at rest / independent security review | Не заявляй окремий аудит. У формі достатньо Yes на шифрування в дорозі і Yes на видалення даних. |
 
 У Internal testing можна поставити ту саму картку. Окремі відповіді для тестової доріжки не потрібні: Data safety описує те, що реально є в завантаженій збірці.
 

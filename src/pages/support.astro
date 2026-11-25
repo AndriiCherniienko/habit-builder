@@ -1,46 +1,100 @@
 ---
 import Base from "../layouts/Base.astro";
 import Contact from "../components/Contact.astro";
+import { siteUrl } from "../config";
+
+const faqs = [
+  {
+    q: "Do I need an account?",
+    a: "No. Habits, tasks, notes, reminders, and the calendar work without signing in. A Google account only adds the cloud copy, so you can restore data on another phone.",
+  },
+  {
+    q: "How do I sign in?",
+    a: "Open Me, tap the card with your name, and sign in with Google. The browser does not open for this; a Google sheet appears inside the app. Closing the sheet leaves you signed out, with no error. If the sheet is empty, update Android System WebView or Google Play services, then try again.",
+  },
+  {
+    q: "Why did a reminder not arrive on time?",
+    a: "Allow notifications when the app asks. If you denied them, open Android Settings → Apps → HabitBuilder → Notifications and turn them on. Exact reminders may need Android Settings → Apps → HabitBuilder → Alarms & reminders. After a phone restart, reminders are restored automatically.",
+  },
+  {
+    q: "How do backup and restore work?",
+    a: "Without an account, open Me → Your data and save a backup file. Keep it somewhere you can reach. With an account, a copy is stored in the database automatically after sign-in. If the phone and the cloud both have data, the app asks which copy to keep.",
+  },
+  {
+    q: "How do I delete my account?",
+    a: "Open Me, tap the card with your name, then Delete account. The account and cloud copy are removed immediately; your Google account stays. Full details are on the Delete account page. If you cannot sign in, email us from the linked Google address.",
+  },
+  {
+    q: "How do I add the home-screen widget?",
+    a: "The home-screen widget is off by default. Turn it on in Me, then add the HabitBuilder widget from your launcher's widget list. Some launchers update widgets with a delay.",
+  },
+  {
+    q: "How do I change the language and theme?",
+    a: "Both are chosen on first launch and can be changed later in Me. Habit names you typed yourself are not translated. HabitBuilder supports Ukrainian, English, Polish, Spanish, French, German, and Portuguese.",
+  },
+  {
+    q: "Does HabitBuilder charge for a subscription?",
+    a: "HabitBuilder does not currently sell subscriptions through Google Play. If paid features become available, the purchase, restore, and refund flow will be handled by Google Play. We never ask for card details by email.",
+  },
+  {
+    q: "Where is the privacy policy?",
+    a: "What is stored on the phone and in the cloud is described in the privacy policy.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  url: new URL("/support/", siteUrl).href,
+  inLanguage: "en",
+  isPartOf: { "@id": `${siteUrl}/#website` },
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
 ---
 
 <Base
-  title="Support · HabitBuilder"
-  description="Where to write if HabitBuilder sign-in, reminders, backup, or account deletion fails."
+  title="HabitBuilder support"
+  description="Help with HabitBuilder sign-in, reminders, backup, and account deletion."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="wrap page stack">
     <header class="page-head">
       <p class="eyebrow">Help</p>
-      <h1>Support</h1>
+      <h1>HabitBuilder support</h1>
       <p class="lede">
         Email <Contact empty="The address will be added before release." /> if something does not work. Include your phone model, Android version, app version, and what happened. We aim to reply within 7 days.
       </p>
     </header>
 
-    <h2>Do I need an account?</h2>
-    <p>No. Habits, tasks, notes, reminders, and the calendar work without signing in. A Google account only adds the cloud copy, so you can restore data on another phone.</p>
+    <h2>{faqs[0].q}</h2>
+    <p>{faqs[0].a}</p>
 
-    <h2>Sign-in</h2>
+    <h2>{faqs[1].q}</h2>
     <p>Open <strong>Me</strong>, tap the card with your name, and sign in with Google. The browser does not open for this; a Google sheet appears inside the app. Closing the sheet leaves you signed out, with no error. If the sheet is empty, update Android System WebView or Google Play services, then try again.</p>
 
-    <h2>Reminders</h2>
+    <h2>{faqs[2].q}</h2>
     <p>Allow notifications when the app asks. If you denied them, open Android Settings → Apps → HabitBuilder → Notifications and turn them on. Exact reminders may need Android Settings → Apps → HabitBuilder → Alarms &amp; reminders. After a phone restart, reminders are restored automatically.</p>
 
-    <h2>Backup and restore</h2>
+    <h2>{faqs[3].q}</h2>
     <p>Without an account, open <strong>Me → Your data</strong> and save a backup file. Keep it somewhere you can reach. With an account, a copy is stored in the database automatically after sign-in. If the phone and the cloud both have data, the app asks which copy to keep.</p>
 
-    <h2>Delete account</h2>
+    <h2>{faqs[4].q}</h2>
     <p>Open <strong>Me</strong>, tap the card with your name, then <strong>Delete account</strong>. The account and cloud copy are removed immediately; your Google account stays. Full details: <a href="/delete-account/">Delete account</a>. If you cannot sign in, email us from the linked Google address.</p>
 
-    <h2>Widget</h2>
-    <p>The home-screen widget is off by default. Turn it on in <strong>Me</strong>, then add the HabitBuilder widget from your launcher's widget list. Some launchers update widgets with a delay.</p>
+    <h2>{faqs[5].q}</h2>
+    <p>{faqs[5].a}</p>
 
-    <h2>Language and theme</h2>
+    <h2>{faqs[6].q}</h2>
     <p>Both are chosen on first launch and can be changed later in <strong>Me</strong>. Habit names you typed yourself are not translated. HabitBuilder supports Ukrainian, English, Polish, Spanish, French, German, and Portuguese.</p>
 
-    <h2>Payments</h2>
-    <p>HabitBuilder does not currently sell subscriptions through Google Play. If paid features become available, the purchase, restore, and refund flow will be handled by Google Play. We never ask for card details by email.</p>
+    <h2>{faqs[7].q}</h2>
+    <p>{faqs[7].a}</p>
 
-    <h2>Privacy</h2>
+    <h2>{faqs[8].q}</h2>
     <p>What is stored on the phone and in the cloud is described in the <a href="/privacy/">privacy policy</a>.</p>
   </div>
 </Base>

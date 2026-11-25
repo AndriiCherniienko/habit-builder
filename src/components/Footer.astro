@@ -1,18 +1,20 @@
 ---
 import { contact, developer, updatedEn } from "../config";
+
+const uk = Astro.url.pathname === "/uk/" || Astro.url.pathname.startsWith("/uk/");
 ---
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-brand">
       <strong>HabitBuilder</strong>
-      <span>Updated {updatedEn}{developer ? ` · © 2026 ${developer}` : ""}</span>
+      <span>{uk ? "Оновлено" : "Updated"} {updatedEn}{developer ? ` · © 2026 ${developer}` : ""}</span>
       {contact && <a href={`mailto:${contact}`}>{contact}</a>}
     </div>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/delete-account/">Delete account</a>
+    <nav class="foot-links" aria-label={uk ? "Підвал" : "Footer"}>
+      <a href="/support/">{uk ? "Підтримка" : "Support"}</a>
+      <a href="/privacy/">{uk ? "Конфіденційність" : "Privacy"}</a>
+      <a href="/delete-account/">{uk ? "Видалити акаунт" : "Delete account"}</a>
     </nav>
   </div>
 </footer>

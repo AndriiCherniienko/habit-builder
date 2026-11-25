@@ -118,7 +118,15 @@ h1, h2, h3 {
   color: var(--moss);
 }
 
-.nav a[aria-current="page"] { font-weight: 650; }
+.nav a[aria-current="page"],
+.nav a[aria-current="true"] { font-weight: 650; }
+
+.nav-lang {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
 
 .hero {
   display: grid;

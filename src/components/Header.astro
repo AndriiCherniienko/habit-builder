@@ -1,21 +1,25 @@
 ---
 const path = Astro.url.pathname;
+const uk = path === "/uk/" || path.startsWith("/uk/");
 const current = (href: string) => (path === href ? "page" : undefined);
+const home = uk ? "/uk/" : "/";
 ---
 
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content">{uk ? "До вмісту" : "Skip to content"}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/">
+    <a class="brand" href={home}>
       <img class="logo" src="/favicon-64.png" width="32" height="32" alt="" />
       HabitBuilder
     </a>
-    <nav class="nav" aria-label="Pages">
-      <a href="/#app">Features</a>
-      <a href="/#day">Inside</a>
-      <a href="/support/" aria-current={current("/support/")}>Support</a>
-      <a href="/privacy/" aria-current={current("/privacy/")}>Privacy</a>
-      <a href="/delete-account/" aria-current={current("/delete-account/")}>Delete account</a>
+    <nav class="nav" aria-label={uk ? "Сторінки" : "Pages"}>
+      <a href={`${home}#app`}>{uk ? "Можливості" : "Features"}</a>
+      <a href={`${home}#day`}>{uk ? "Всередині" : "Inside"}</a>
+      <a href="/support/" aria-current={current("/support/")}>{uk ? "Підтримка" : "Support"}</a>
+      <a href="/privacy/" aria-current={current("/privacy/")}>{uk ? "Конфіденційність" : "Privacy"}</a>
+      <a href="/delete-account/" aria-current={current("/delete-account/")}>{uk ? "Видалити акаунт" : "Delete account"}</a>
+      <a class="nav-lang" href="/" hreflang="en" lang="en" aria-current={path === "/" ? "page" : undefined}>EN</a>
+      <a class="nav-lang" href="/uk/" hreflang="uk" lang="uk" aria-current={path === "/uk/" ? "page" : undefined}>УКР</a>
     </nav>
   </div>
 </header>

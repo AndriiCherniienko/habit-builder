@@ -3,21 +3,41 @@ import Base from "../layouts/Base.astro";
 import { siteUrl } from "../config";
 
 const description =
-  "Habit tracker for your phone: streaks, focus, notes, reminders, and optional cloud autosave after sign-in. Data stays on the device.";
+  "Habit tracker for Android: streaks, reminders, focus, and notes. Your data stays on the phone. Google sign-in is optional and keeps one cloud copy.";
+
+const homeUk = new URL("/uk/", siteUrl).href;
+const alternates = [
+  { lang: "en", href: new URL("/", siteUrl).href },
+  { lang: "uk", href: homeUk },
+  { lang: "x-default", href: new URL("/", siteUrl).href },
+];
 
 const appSchema = {
   "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: new URL("/", siteUrl).href,
+      name: "HabitBuilder: Habit Tracker",
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#app` },
+    },
+    {
   "@type": "SoftwareApplication",
+  "@id": `${siteUrl}/#app`,
   name: "HabitBuilder",
   applicationCategory: "HealthApplication",
   operatingSystem: "Android",
   url: siteUrl,
   description,
-  inLanguage: ["uk", "en", "pl", "es", "fr", "de", "pt"],
+  inLanguage: ["en", "uk", "pl", "es", "fr", "de", "pt"],
   softwareVersion: "1.0.0",
   isAccessibleForFree: true,
-  author: { "@type": "Organization", name: "FolioTap Labs" },
-  publisher: { "@type": "Organization", name: "FolioTap Labs" },
+  author: { "@id": `${siteUrl}/#organization` },
+  publisher: { "@id": `${siteUrl}/#organization` },
   offers: {
     "@type": "Offer",
     price: "0",
@@ -40,6 +60,8 @@ const appSchema = {
     `${siteUrl}/screenshots/android-phone/06-stats.png`,
     `${siteUrl}/screenshots/android-phone/07-notes.png`,
     `${siteUrl}/screenshots/android-phone/08-me.png`,
+  ],
+    },
   ],
 };
 
@@ -117,15 +139,16 @@ const showcases = [
 ---
 
 <Base
-  title="HabitBuilder — habit tracker"
+  title="HabitBuilder: Habit Tracker for Android"
   description={description}
+  alternates={alternates}
 >
   <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
   <section class="hero wrap">
     <div>
-      <p class="eyebrow">Habit tracker</p>
+      <p class="eyebrow">Android</p>
       <h1>
-        <span>Mark the day.</span>
+        <span>Habit tracker.</span>
         <span class="h1-quiet">The data stays on your phone.</span>
       </h1>
       <p class="lede">

@@ -1,0 +1,211 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteUrl } from "../../config";
+
+const description =
+  "Трекер звичок для Android: серія, нагадування, фокус і нотатки. Дані лишаються на телефоні. Вхід через Google необов’язковий і зберігає одну хмарну копію.";
+
+const pageUrl = new URL("/uk/", siteUrl).href;
+const alternates = [
+  { lang: "en", href: new URL("/", siteUrl).href },
+  { lang: "uk", href: pageUrl },
+  { lang: "x-default", href: new URL("/", siteUrl).href },
+];
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${siteUrl}/uk/#webpage`,
+  url: pageUrl,
+  name: "HabitBuilder: Трекер звичок",
+  description,
+  inLanguage: "uk",
+  isPartOf: { "@id": `${siteUrl}/#website` },
+  about: { "@id": `${siteUrl}/#app` },
+};
+
+const features = [
+  {
+    n: "01",
+    title: "Звички",
+    text: "Відмітити день, порахувати повтори, засікти час або пройти чекліст.",
+  },
+  {
+    n: "02",
+    title: "Серія",
+    text: "Дні складаються. Пропущений день можна заморозити, а не починати спочатку.",
+  },
+  {
+    n: "03",
+    title: "Календар",
+    text: "Місяць на одному екрані і короткі звіти за тиждень, місяць і рік.",
+  },
+  {
+    n: "04",
+    title: "Фокус",
+    text: "Окрема кімната, коли одній справі потрібна тиша.",
+  },
+  {
+    n: "05",
+    title: "Нотатки",
+    text: "Короткий запис у журнал за день, з тегами, поруч зі звичками.",
+  },
+  {
+    n: "06",
+    title: "Поруч",
+    text: "Віджет на головному екрані і нагадування, яке можна відкласти на 10 хвилин.",
+  },
+];
+
+const showcases = [
+  {
+    shot: "01-today.png",
+    alt: "Екран «Сьогодні»: прогрес дня, звички і одна справа",
+    kicker: "Сьогодні",
+    title: "Звичка і справа на одному екрані.",
+    text: "Разові справи можна редагувати. Вони не входять у рахунок звичок.",
+    points: [
+      "Відмітка, лічильник, час або чекліст.",
+      "Старт із пізнішого дня. Період на 21 чи 30 днів або без кінця.",
+      "Серія і заморозка, якщо день пропущено.",
+    ],
+  },
+  {
+    shot: "04-focus.png",
+    alt: "Таймер фокусу: сесія на 25 хвилин",
+    kicker: "Фокус",
+    title: "Кімната для однієї справи.",
+    text: "Фокус стоїть окремо від списку. Поруч — нагадування на заданий час і віджет, який лишається на головному екрані.",
+    points: [
+      "Кімната фокусу.",
+      "Нагадування, яке можна відкласти на 10 хвилин.",
+      "Віджет на головному екрані.",
+    ],
+  },
+  {
+    shot: "05-calendar.png",
+    alt: "Календар: місяць однією сіткою і звіт за день",
+    kicker: "Календар",
+    title: "Місяць, звіт і нотатка.",
+    text: "Календар показує, як тримається серія. На день можна лишити короткий запис у журнал.",
+    points: [
+      "Звіти за тиждень, місяць і рік.",
+      "Запис у журнал за день.",
+      "Сім мов. Новий телефон бере мову системи.",
+    ],
+  },
+];
+---
+
+<Base
+  title="HabitBuilder: Трекер звичок для Android"
+  description={description}
+  lang="uk"
+  alternates={alternates}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">Android</p>
+      <h1>
+        <span>Трекер звичок.</span>
+        <span class="h1-quiet">Дані лишаються на телефоні.</span>
+      </h1>
+      <p class="lede">
+        Серія, фокус, нотатки й нагадування. Звички живуть на телефоні. Після входу через Google кожна зміна сама зберігається в одну хмарну копію.
+      </p>
+      <ol class="week" aria-hidden="true">
+        <li class="done">Пн</li>
+        <li class="done">Вт</li>
+        <li class="done">Ср</li>
+        <li class="today">Чт</li>
+        <li>Пт</li>
+        <li>Сб</li>
+        <li>Нд</li>
+      </ol>
+      <ul class="hero-facts">
+        <li><strong>На телефоні</strong><span>акаунт не потрібен</span></li>
+        <li><strong>Сім мов</strong><span>якщо вашої немає — англійська</span></li>
+        <li><strong>Автозбереження</strong><span>після входу через Google</span></li>
+        <li><strong>Без реклами</strong><span>і без продажу даних</span></li>
+      </ul>
+    </div>
+    <figure class="hero-shot">
+      <img
+        src="/screenshots/android-phone-uk/02-habit.png"
+        width="1080"
+        height="1855"
+        alt="Картка звички в HabitBuilder: читання, 20 із 30 хвилин"
+        loading="eager"
+      />
+    </figure>
+  </section>
+
+  <section class="wrap" id="app">
+    <header class="section-head">
+      <p class="eyebrow">Можливості</p>
+      <h2>Шість частин дня.</h2>
+    </header>
+    <div class="feature-grid">
+      {
+        features.map((feature) => (
+          <article class="feature-card">
+            <p class="feature-n">{feature.n}</p>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="lang-line">Українська · English · Polski · Español · Français · Deutsch · Português</p>
+  </section>
+
+  <section class="wrap shows" id="day">
+    <header class="section-head">
+      <p class="eyebrow">Всередині</p>
+      <h2>Три екрани, на яких тримається день.</h2>
+    </header>
+    {
+      showcases.map((item, index) => (
+        <article class:list={["show", { flip: index % 2 === 1 }]}>
+          <div class="show-copy">
+            <p class="eyebrow">{item.kicker}</p>
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+            <ul class="ticks">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+          <figure class="show-shot">
+            <img
+              src={`/screenshots/android-phone-uk/${item.shot}`}
+              width="1080"
+              height="1855"
+              alt={item.alt}
+              loading="lazy"
+            />
+          </figure>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="band">
+    <div class="wrap band-grid">
+      <h2>
+        <span>Одна хмарна копія.</span>
+        <span class="band-quiet">Після входу.</span>
+      </h2>
+      <div>
+        <p>
+          Вхід необов’язковий. Після входу через Google кожна зміна зберігається в одну копію, яку читаєте лише ви. Дані не продаються і не йдуть у рекламу. Акаунт HabitBuilder видаляється з картки імені на сторінці «Я»: зникають акаунт і копія, акаунт Google лишається.
+        </p>
+        <div class="band-links">
+          <a href="/privacy/">Політика конфіденційності</a>
+          <a href="/delete-account/">Видалити акаунт</a>
+          <a href="/support/">Підтримка</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
