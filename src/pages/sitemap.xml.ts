@@ -4,7 +4,7 @@ import { siteUrl } from "../config";
 const homeEn = new URL("/", siteUrl).href;
 const homeUk = new URL("/uk/", siteUrl).href;
 
-const pages = ["/", "/uk/", "/privacy/", "/support/", "/delete-account/"];
+const pages = ["/", "/uk/", "/privacy/", "/terms/", "/support/", "/delete-account/"];
 
 const alternateLinks = [
   `    <xhtml:link rel="alternate" hreflang="en" href="${homeEn}"/>`,

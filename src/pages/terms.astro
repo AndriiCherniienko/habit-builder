@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import Developer from "../components/Developer.astro";
+import { androidPackage, appName, siteUrl } from "../config";
+
+const domain = new URL(siteUrl).host;
+const updated = "20 December 2026";
+---
+
+<Base
+  title="HabitBuilder terms of use"
+  description="Terms of use for HabitBuilder: the service, optional Google sign-in, Premium purchases, your content, and how to stop using the app."
+>
+  <div class="wrap page stack">
+    <header class="page-head">
+      <p class="eyebrow">Document</p>
+      <h1>HabitBuilder terms of use</h1>
+      <p class="lede">
+        These terms cover the {appName} app for Android (package <code>{androidPackage}</code>), the iOS version when it is released, and the website at <a href={siteUrl}>{domain}</a>. Last updated {updated}.
+      </p>
+    </header>
+
+    <p>By downloading or using {appName} you agree to these terms. If you do not agree, do not use the app. Publisher: <strong><Developer empty="The name will be added before release." /></strong>. Contact: <Contact empty="The address will be added before release." />.</p>
+
+    <h2 id="service">The service</h2>
+    <p>{appName} is a personal habit tracker. It can also keep one-off tasks, focus sessions, journal notes, reminders, a home-screen widget, and optional finance entries that you type yourself. We may improve or change features over time.</p>
+    <p>The app is a productivity tool. It is not medical, psychological, or financial advice, and it does not diagnose or treat any condition.</p>
+
+    <h2 id="accounts">Accounts</h2>
+    <p>You may use the app without an account. Optional Google sign-in is only for the cloud copy, so you can restore data on another phone. You are responsible for activity under your signed-in session. HabitBuilder does not create or store a password.</p>
+
+    <h2 id="premium">Premium</h2>
+    <p>Some features may require a paid subscription or purchase. When paid features are offered, Google Play or the App Store processes the payment. Store refund, cancellation, and renewal rules apply. You manage or cancel a subscription in the store account settings. We never ask for card details by email.</p>
+
+    <h2 id="use">Acceptable use</h2>
+    <ul>
+      <li>Do not misuse the service, reverse engineer beyond rights the law gives you, or attempt unauthorised access.</li>
+      <li>Do not use the app for unlawful purposes.</li>
+      <li>Do not upload or store content you do not have the right to keep.</li>
+    </ul>
+
+    <h2 id="content">Your content</h2>
+    <p>You keep ownership of the habits, tasks, notes, finance entries, and other data you enter. You grant us a limited licence to host and process that data only as needed to provide the optional cloud copy and support. How data is stored and deleted is described in the <a href="/privacy/">privacy policy</a>.</p>
+
+    <h2 id="disclaimer">Disclaimer</h2>
+    <p>{appName} is provided “as is”. We do not guarantee uninterrupted availability, that reminders will always arrive at the chosen minute, or that every goal will be met. Device settings, battery limits, and store services can affect notifications, sync, and purchases.</p>
+
+    <h2 id="liability">Limitation of liability</h2>
+    <p>To the fullest extent allowed by law, <Developer empty="The name will be added before release." /> / {appName} is not liable for indirect or consequential damages, or for data loss when you can export a backup. Mandatory consumer rights in your country still apply.</p>
+
+    <h2 id="end">Ending use</h2>
+    <p>You may stop using the app and delete your HabitBuilder account at any time. Details are on the <a href="/delete-account/">Delete account</a> page. We may suspend access if the service is abused or at risk.</p>
+
+    <h2 id="changes">Changes</h2>
+    <p>We may update these terms. Continued use after an update means you accept the revised terms. The date above shows the latest revision.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Questions about these terms: <Contact empty="The address will be added before release." />. See also <a href="/support/">Support</a> and the <a href="/privacy/">privacy policy</a>.</p>
+    <p>Publisher: <Developer empty="The name will be added before release." />.</p>
+  </div>
+</Base>

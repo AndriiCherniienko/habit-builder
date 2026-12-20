@@ -3,21 +3,104 @@ const path = Astro.url.pathname;
 const uk = path === "/uk/" || path.startsWith("/uk/");
 const current = (href: string) => (path === href ? "page" : undefined);
 const home = uk ? "/uk/" : "/";
+const otherLangHref = uk ? "/" : "/uk/";
+const otherLangShort = uk ? "EN" : "UK";
+const otherLangName = uk ? "English" : "Українська";
 ---
 
 <a class="skip" href="#content">{uk ? "До вмісту" : "Skip to content"}</a>
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap header-bar">
     <a class="brand" href={home}>
       <img class="logo" src="/favicon-64.png" width="32" height="32" alt="" />
       HabitBuilder
     </a>
-    <nav class="nav" aria-label={uk ? "Сторінки" : "Pages"}>
+    <div class="header-end">
+      <a
+        class="lang-switch"
+        href={otherLangHref}
+        hreflang={uk ? "en" : "uk"}
+        lang={uk ? "en" : "uk"}
+        aria-label={otherLangName}
+      >
+        {otherLangShort}
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label={uk ? "Меню" : "Menu"}
+        data-label-open={uk ? "Меню" : "Menu"}
+        data-label-close={uk ? "Закрити меню" : "Close menu"}
+      >
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav class="nav" id="site-nav" aria-label={uk ? "Сторінки" : "Pages"}>
       <a href={`${home}#app`}>{uk ? "Можливості" : "Features"}</a>
       <a href={`${home}#day`}>{uk ? "Всередині" : "Inside"}</a>
       <a href="/support/" aria-current={current("/support/")}>{uk ? "Підтримка" : "Support"}</a>
       <a href="/privacy/" aria-current={current("/privacy/")}>{uk ? "Конфіденційність" : "Privacy"}</a>
+      <a href="/terms/" aria-current={current("/terms/")}>{uk ? "Умови" : "Terms"}</a>
       <a href="/delete-account/" aria-current={current("/delete-account/")}>{uk ? "Видалити акаунт" : "Delete account"}</a>
     </nav>
   </div>
 </header>
+<script>
+  const header = document.querySelector(".site-header");
+  const toggle = header?.querySelector(".nav-toggle");
+  const nav = header?.querySelector("#site-nav");
+
+  if (header && toggle instanceof HTMLButtonElement && nav) {
+    const preventBackgroundScroll = (event: TouchEvent) => {
+      if (event.target instanceof Node && nav.contains(event.target)) return;
+      event.preventDefault();
+    };
+
+    const syncHeaderHeight = () => {
+      document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+    };
+
+    const setOpen = (open: boolean) => {
+      if (open === header.classList.contains("is-open")) return;
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? toggle.dataset.labelClose ?? "Close menu" : toggle.dataset.labelOpen ?? "Menu");
+      document.documentElement.classList.toggle("nav-open", open);
+      document.body.classList.toggle("nav-open", open);
+      if (open) {
+        document.addEventListener("touchmove", preventBackgroundScroll, { passive: false });
+      } else {
+        document.removeEventListener("touchmove", preventBackgroundScroll);
+      }
+    };
+
+    syncHeaderHeight();
+    window.addEventListener("resize", syncHeaderHeight);
+
+    toggle.addEventListener("click", () => {
+      setOpen(!header.classList.contains("is-open"));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        window.setTimeout(() => setOpen(false), 0);
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!header.classList.contains("is-open")) return;
+      if (event.target instanceof Node && header.contains(event.target)) return;
+      setOpen(false);
+    });
+
+    window.matchMedia("(min-width: 981px)").addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

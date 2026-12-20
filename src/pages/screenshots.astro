@@ -3,20 +3,26 @@ import Base from "../layouts/Base.astro";
 import { appName, updatedEn } from "../config";
 
 const phoneShots = [
-  { src: "01-today.png", title: "01 · Today", alt: "Today list with habits and a task" },
-  { src: "02-habit.png", title: "02 · Habit", alt: "Habit page with streak and day controls" },
-  { src: "03-new-habit.png", title: "03 · New habit", alt: "New habit screen with ready sets" },
-  { src: "04-focus.png", title: "04 · Focus", alt: "Focus timer" },
-  { src: "05-calendar.png", title: "05 · Calendar", alt: "Month calendar with day colors" },
-  { src: "06-stats.png", title: "06 · Stats", alt: "Yearly progress and streaks" },
-  { src: "07-notes.png", title: "07 · Journal", alt: "Journal notes ordered by date" },
-  { src: "08-me.png", title: "08 · Me", alt: "Profile and settings" },
+  { src: "01-today-phone.png", title: "01 · Today", alt: "Today with day progress, streak, and habits", size: "1080×1939" },
+  { src: "02-habit-phone.png", title: "02 · Habit", alt: "Habit page with streak, freeze, and reminder days", size: "1080×1939" },
+  { src: "03-stats-phone.png", title: "03 · Stats", alt: "Year stats, best streak, and habit progress", size: "1080×1939" },
+  { src: "04-calendar-phone.png", title: "04 · Calendar", alt: "December calendar with the habits for one day", size: "1080×1939" },
+  { src: "11-journal-phone.png", title: "05 · Journal", alt: "Journal notes with tags", size: "1080×1939" },
+  { src: "07-today-phone-dark.png", title: "06 · Today, dark", alt: "Today in the dark theme", size: "1080×1939" },
+  { src: "08-habit-phone-dark.png", title: "07 · Habit, dark", alt: "Habit page in the dark theme", size: "1080×1939" },
+  { src: "09-stats-phone-dark.png", title: "08 · Stats, dark", alt: "Stats in the dark theme", size: "1080×1939" },
+];
+
+const tabletShots = [
+  { src: "05-today-tablet.png", title: "Today · tablet", alt: "Today on a tablet with habits and tasks", size: "1200×1920" },
+  { src: "06-stats-tablet.png", title: "Stats · tablet", alt: "Stats on a tablet", size: "1200×1920" },
+  { src: "10-today-tablet-dark.png", title: "Today · tablet, dark", alt: "Today on a tablet in the dark theme", size: "1200×1920" },
 ];
 ---
 
 <Base
   title="Screenshots · HabitBuilder"
-  description="HabitBuilder screenshots for Google Play — the real app, no marketing overlays — plus feature graphic and icon."
+  description="HabitBuilder screenshots for Google Play — phone, tablet, and dark theme — plus the app icon."
   robots="noindex,follow"
 >
   <div class="wrap page stack">
@@ -24,43 +30,43 @@ const phoneShots = [
       <p class="eyebrow">Store</p>
       <h1>Screenshots</h1>
       <p class="lede">
-        Plain captures of the real app in English and Ukrainian, plus the feature graphic and icon.
-        No headlines, frames or store badges are drawn on top. Last updated {updatedEn}.
+        Current HabitBuilder screens, as the phone and tablet show them.
+        Last updated {updatedEn}.
       </p>
     </header>
 
-    <h2>Phone screenshots · English</h2>
-    <p>1080×1855 PNG, portrait, no transparency. The Android gesture bar is cropped so the frame ends on the app itself.</p>
+    <h2>Phone screenshots</h2>
+    <p>1080×1939 PNG, portrait. The file is the app screen itself.</p>
     <div class="shot-grid">
       {
         phoneShots.map((shot) => (
           <figure class="shot">
             <div class="shot-frame">
-              <img alt={`${appName}: ${shot.alt}`} src={`/screenshots/android-phone/${shot.src}`} loading="lazy" />
+              <img alt={`${appName}: ${shot.alt}`} src={`/screenshots/store/${shot.src}`} loading="lazy" />
               <span class="shot-empty">missing file</span>
             </div>
             <figcaption>
               <strong>{shot.title}</strong>
-              <a href={`/screenshots/android-phone/${shot.src}`} download>1080×1855 PNG</a>
+              <a href={`/screenshots/store/${shot.src}`} download>{shot.size} PNG</a>
             </figcaption>
           </figure>
         ))
       }
     </div>
 
-    <h2>Phone screenshots · Ukrainian</h2>
-    <p>Same order and sizes, captured in the Ukrainian interface.</p>
+    <h2>Tablet screenshots</h2>
+    <p>1200×1920 PNG, portrait.</p>
     <div class="shot-grid">
       {
-        phoneShots.map((shot) => (
-          <figure class="shot">
+        tabletShots.map((shot) => (
+          <figure class="shot tablet">
             <div class="shot-frame">
-              <img alt={`${appName} українською: ${shot.alt}`} src={`/screenshots/android-phone-uk/${shot.src}`} loading="lazy" />
+              <img alt={`${appName}: ${shot.alt}`} src={`/screenshots/store/${shot.src}`} loading="lazy" />
               <span class="shot-empty">missing file</span>
             </div>
             <figcaption>
               <strong>{shot.title}</strong>
-              <a href={`/screenshots/android-phone-uk/${shot.src}`} download>1080×1855 PNG</a>
+              <a href={`/screenshots/store/${shot.src}`} download>{shot.size} PNG</a>
             </figcaption>
           </figure>
         ))
@@ -104,16 +110,13 @@ const phoneShots = [
     <h2>Play Console limits</h2>
     <table class="meta-table">
       <tbody>
-        <tr><th>Phone</th><td>2 to 8 files. PNG or JPEG without transparency, each side 320–3840 px, aspect ratio 16:9 to 9:16. These files: 1080×1855.</td></tr>
+        <tr><th>Phone</th><td>2 to 8 files. PNG or JPEG without transparency, each side 320–3840 px, aspect ratio 16:9 to 9:16. Phone files here: 1080×1939.</td></tr>
+        <tr><th>Tablet</th><td>Optional. 7-inch and 10-inch slots accept these 1200×1920 files.</td></tr>
         <tr><th>Feature graphic</th><td>Exactly 1024×500, JPEG or PNG without transparency.</td></tr>
         <tr><th>Icon</th><td>Exactly 512×512, 32-bit PNG.</td></tr>
         <tr><th>Promo video</th><td>Optional. A YouTube link, not a file upload.</td></tr>
       </tbody>
     </table>
-    <p>
-      Screenshots show the real app with demo data. No prices, rankings or store badges are drawn on
-      top, so the listing stays within the Google Play metadata policy.
-    </p>
   </div>
 </Base>
 

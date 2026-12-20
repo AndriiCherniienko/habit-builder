@@ -6,6 +6,7 @@
 
 - сайт — `https://foliotap-habitbuilder.netlify.app/`
 - політика — `https://foliotap-habitbuilder.netlify.app/privacy/`
+- умови — `https://foliotap-habitbuilder.netlify.app/terms/`
 - підтримка — `https://foliotap-habitbuilder.netlify.app/support/`
 - видалення акаунта — `https://foliotap-habitbuilder.netlify.app/delete-account/`
 - пошта — `foliotaplabs@gmail.com`
@@ -340,6 +341,7 @@ HabitBuilder schedules habit and task reminders at the time the user chooses. SC
 | Countries | усі, якщо немає причини закривати окрему країну |
 | Price | Free. Платять за підписку, не за файл додатка. |
 | Subscriptions | Два товари в Monetize → Products → Subscriptions. Ідентифікатори в застосунку: `premium_monthly` і `premium_yearly`. Базова ціна США: Monthly **$1.99**, Yearly **$11.99**. Інші країни Play порахує сам. |
+| Lifetime | Окремий разовий товар у Monetize → Products → In-app products, не підписка. Ідентифікатор: `premium_lifetime`. Базова ціна США: **$22.99**. |
 | Advertising ID declaration | No |
 | Photo and video permissions | No. Додаток не просить фото, відео і галерею. |
 | Location permissions | No |

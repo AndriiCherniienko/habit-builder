@@ -52,14 +52,14 @@ const appSchema = {
     "Optional cloud autosave",
   ],
   screenshot: [
-    `${siteUrl}/screenshots/android-phone/01-today.png`,
-    `${siteUrl}/screenshots/android-phone/02-habit.png`,
-    `${siteUrl}/screenshots/android-phone/03-new-habit.png`,
-    `${siteUrl}/screenshots/android-phone/04-focus.png`,
-    `${siteUrl}/screenshots/android-phone/05-calendar.png`,
-    `${siteUrl}/screenshots/android-phone/06-stats.png`,
-    `${siteUrl}/screenshots/android-phone/07-notes.png`,
-    `${siteUrl}/screenshots/android-phone/08-me.png`,
+    `${siteUrl}/screenshots/store/01-today-phone.png`,
+    `${siteUrl}/screenshots/store/02-habit-phone.png`,
+    `${siteUrl}/screenshots/store/03-stats-phone.png`,
+    `${siteUrl}/screenshots/store/04-calendar-phone.png`,
+    `${siteUrl}/screenshots/store/07-today-phone-dark.png`,
+    `${siteUrl}/screenshots/store/11-journal-phone.png`,
+    `${siteUrl}/screenshots/store/05-today-tablet.png`,
+    `${siteUrl}/screenshots/store/06-stats-tablet.png`,
   ],
     },
   ],
@@ -100,39 +100,39 @@ const features = [
 
 const showcases = [
   {
-    shot: "01-today.png",
-    alt: "Today screen: day progress, five habits, one task",
+    shot: "01-today-phone.png",
+    alt: "Today screen: day progress, streak, and habits for 7 December",
     kicker: "Today",
-    title: "A habit and a task on one screen.",
-    text: "One-off tasks can be edited. They do not count toward the habit score.",
+    title: "The day, the streak, and the habits.",
+    text: "Today shows progress, the current streak, and each habit. Journal and Finance open from the same screen.",
     points: [
       "Check, count, time, or a checklist.",
-      "Start on a later day. The period can be 21 or 30 days, or open-ended.",
       "A streak, and a freeze when you miss a day.",
+      "Light and dark themes.",
     ],
   },
   {
-    shot: "04-focus.png",
-    alt: "Focus timer: 25-minute Pomodoro session",
-    kicker: "Focus",
-    title: "A room for one task.",
-    text: "Focus sits apart from the list. Next to it: a reminder at a set time, and a widget that stays on the home screen.",
+    shot: "02-habit-phone.png",
+    alt: "Habit screen: Hydration ritual, 56-day streak, freeze, and reminder days",
+    kicker: "Habit",
+    title: "Streaks that keep you going.",
+    text: "A habit page holds the streak, the day, reminder days, and the freeze that keeps a missed day from starting over.",
     points: [
-      "A focus room.",
-      "A reminder you can snooze for 10 minutes.",
-      "A home-screen widget.",
+      "Done, not done, or freeze.",
+      "Reminder days for the week.",
+      "Start on a later day. The period can stay open.",
     ],
   },
   {
-    shot: "05-calendar.png",
-    alt: "Calendar screen: October in one grid, with a day report",
+    shot: "04-calendar-phone.png",
+    alt: "Calendar screen: December 2026 with the habits for the 7th",
     kicker: "Calendar",
-    title: "The month, a report, and a note.",
-    text: "The calendar shows how the streak is holding. You can leave a short journal note on a day.",
+    title: "The month, and the day under it.",
+    text: "The calendar marks how complete each day was. Open a day to see the habits logged on it.",
     points: [
-      "Reports for the week, month, and year.",
-      "A journal note for the day.",
-      "Seven languages. A new phone uses the system language.",
+      "Done, partial, and missed days.",
+      "Stats for the day, week, month, and year.",
+      "A journal note beside the habits.",
     ],
   },
 ];
@@ -172,10 +172,10 @@ const showcases = [
     </div>
     <figure class="hero-shot">
       <img
-        src="/screenshots/android-phone/02-habit.png"
+        src="/screenshots/store/01-today-phone.png"
         width="1080"
-        height="1855"
-        alt="Habit detail in HabitBuilder: Read 'Dune', 20 of 30 minutes done"
+        height="1939"
+        alt="HabitBuilder Today: Monday 7 December, 3 of 4 habits, 56-day streak"
         loading="eager"
       />
     </figure>
@@ -218,9 +218,9 @@ const showcases = [
           </div>
           <figure class="show-shot">
             <img
-              src={`/screenshots/android-phone/${item.shot}`}
+              src={`/screenshots/store/${item.shot}`}
               width="1080"
-              height="1855"
+              height="1939"
               alt={item.alt}
               loading="lazy"
             />
@@ -242,6 +242,7 @@ const showcases = [
         </p>
         <div class="band-links">
           <a href="/privacy/">Privacy policy</a>
+          <a href="/terms/">Terms of use</a>
           <a href="/delete-account/">Delete account</a>
           <a href="/support/">Support</a>
         </div>

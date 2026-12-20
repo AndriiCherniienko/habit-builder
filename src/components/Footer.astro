@@ -14,6 +14,7 @@ const uk = Astro.url.pathname === "/uk/" || Astro.url.pathname.startsWith("/uk/"
     <nav class="foot-links" aria-label={uk ? "Підвал" : "Footer"}>
       <a href="/support/">{uk ? "Підтримка" : "Support"}</a>
       <a href="/privacy/">{uk ? "Конфіденційність" : "Privacy"}</a>
+      <a href="/terms/">{uk ? "Умови використання" : "Terms"}</a>
       <a href="/delete-account/">{uk ? "Видалити акаунт" : "Delete account"}</a>
     </nav>
   </div>
